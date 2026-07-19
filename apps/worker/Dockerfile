@@ -5,8 +5,11 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 COPY packages/shared/package.json ./packages/shared/
 COPY apps/worker/package.json ./apps/worker/
+COPY apps/web/prisma/schema.prisma ./apps/web/prisma/schema.prisma
 
 RUN npm install --workspace=apps/worker
+
+RUN npx prisma generate --schema=apps/web/prisma/schema.prisma
 
 COPY tsconfig.base.json ./
 COPY apps/worker/tsconfig.json ./apps/worker/
