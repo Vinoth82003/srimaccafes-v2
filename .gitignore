@@ -1,0 +1,89 @@
+# ===========================
+# Dependencies
+# ===========================
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ===========================
+# Build Outputs
+# ===========================
+dist/
+build/
+.next/
+out/
+
+# ===========================
+# Turbo
+# ===========================
+.turbo/
+
+# ===========================
+# Testing
+# ===========================
+coverage/
+
+# ===========================
+# Environment & Secrets
+# ===========================
+.env
+.env.*
+!.env.example
+!.env.local.example
+**/config/env.local.ts
+
+# ===========================
+# TypeScript
+# ===========================
+*.tsbuildinfo
+next-env.d.ts
+
+# ===========================
+# IDE
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===========================
+# OS
+# ===========================
+.DS_Store
+Thumbs.db
+
+# ===========================
+# Debug Logs
+# ===========================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ===========================
+# Deployment
+# ===========================
+.vercel
+
+# ===========================
+# Certificates & Keys
+# ===========================
+*.pem
+*.cert
+*.key
+
+# ===========================
+# Agent Workspace
+# ===========================
+.agents/
+
+# ===========================
+# Temp / Preview Files
+# ===========================
+.tmp-previews/

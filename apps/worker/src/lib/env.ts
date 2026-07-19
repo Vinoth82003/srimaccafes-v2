@@ -1,0 +1,15 @@
+export const env = {
+  mongodbUri: process.env.MONGODB_URI || 'mongodb://localhost:27017/srimaccafes',
+  redisUri: process.env.REDIS_URI || 'redis://localhost:6379',
+  emailHost: process.env.EMAIL_HOST || 'smtp.gmail.com',
+  emailPort: parseInt(process.env.EMAIL_PORT || '465'),
+  emailUser: process.env.EMAIL_USER || '',
+  emailPassword: process.env.EMAIL_PASSWORD || '',
+  emailFrom: process.env.EMAIL_FROM || '',
+  whatsappPhoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || '',
+  whatsappAccessToken: process.env.WHATSAPP_ACCESS_TOKEN || '',
+  publicBaseUrl: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000',
+  cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
+  cloudinaryApiKey: process.env.CLOUDINARY_API_KEY || '',
+  cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET || '',
+} as const;
