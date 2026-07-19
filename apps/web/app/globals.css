@@ -1,0 +1,288 @@
+@import 'tailwindcss';
+
+/* ============================================
+   Srimaccafes Theme System
+   Warm earth-tone palette
+   ============================================ */
+
+/* ============================================
+   Raw HSL Channel Values
+   ============================================ */
+:root {
+  /* Brand */
+  --primary: 155 40% 25%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 38 70% 45%;
+  --secondary-foreground: 40 15% 10%;
+  --accent: 25 45% 40%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Neutrals */
+  --background: 40 20% 98%;
+  --foreground: 40 15% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 40 15% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 40 15% 10%;
+  --muted: 40 15% 96%;
+  --muted-foreground: 40 10% 45%;
+  --border: 40 15% 90%;
+  --input: 40 15% 90%;
+  --ring: 155 40% 25%;
+
+  /* Semantic */
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+  --error: 0 84% 60%;
+  --error-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 40 15% 10%;
+  --info: 199 89% 48%;
+  --info-foreground: 0 0% 100%;
+
+  /* Shadows — green-tinted for brand cohesion */
+  --shadow-sm: 0 1px 2px hsl(155 20% 50% / 0.04);
+  --shadow: 0 1px 3px hsl(155 20% 50% / 0.06), 0 1px 2px hsl(155 20% 50% / 0.04);
+  --shadow-md: 0 4px 6px hsl(155 20% 50% / 0.06), 0 2px 4px hsl(155 20% 50% / 0.04);
+  --shadow-lg: 0 10px 15px hsl(155 20% 50% / 0.08), 0 4px 6px hsl(155 20% 50% / 0.04);
+  --shadow-xl: 0 20px 25px hsl(155 20% 50% / 0.1), 0 8px 10px hsl(155 20% 50% / 0.04);
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+/* ============================================
+   Tailwind v4 Theme Binding
+   Maps CSS variables → Tailwind utility classes
+   ============================================ */
+@theme inline {
+  /* Brand */
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  /* Semantic surface */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Semantic status */
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-error: hsl(var(--error));
+  --color-error-foreground: hsl(var(--error-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+
+  /* Radius */
+  --radius-sm: var(--radius-sm);
+  --radius: var(--radius);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  /* Typography */
+  --font-sans:
+    var(--font-geist-sans), 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Noto Sans Tamil', sans-serif;
+  --font-display:
+    var(--font-geist-sans), 'Geist Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-tamil: var(--font-tamil), 'Noto Sans Tamil', var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.3s ease-in-out;
+  --animate-slide-up: slideUp 0.4s ease-out;
+  --animate-slide-down: slideDown 0.4s ease-out;
+  --animate-scale-in: scaleIn 0.2s ease-out;
+  --animate-shimmer: shimmer 2s infinite;
+}
+
+/* ============================================
+   Keyframes
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes blobDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+@keyframes blobDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-25px, 20px) scale(0.95); }
+  66% { transform: translate(20px, -25px) scale(1.05); }
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus styles — accessible, theme-aware */
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Smooth transitions (respecting reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  *:where(:not(.no-transition)) {
+    transition-property:
+      color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   Skip Navigation
+   ============================================ */
+.skip-nav {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  padding: 8px 16px;
+  z-index: 100;
+  transition: top 0.2s;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-nav:focus {
+  top: 0;
+}
+
+/* ============================================
+   Tamil text
+   ============================================ */
+[lang='ta'] {
+  font-family: var(--font-tamil);
+}
+
+/* ============================================
+   Page transitions
+   ============================================ */
+.page-enter {
+  animation: pageIn 0.25s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Cart animations
+   ============================================ */
+.cart-item-enter {
+  animation: cartItemIn 0.25s ease-out;
+}
+
+.cart-item-exit {
+  animation: cartItemOut 0.2s ease-in forwards;
+}
+
+@keyframes cartItemIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cartItemOut {
+  from { opacity: 1; transform: translateX(0); max-height: 200px; }
+  to { opacity: 0; transform: translateX(12px); max-height: 0; padding: 0; margin: 0; }
+}
+
+/* ============================================
+   Grain texture overlay
+   ============================================ */
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  z-index: 1;
+}
+
+.grain-overlay > * {
+  position: relative;
+  z-index: 2;
+}

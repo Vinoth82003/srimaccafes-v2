@@ -1,0 +1,304 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URI")
+}
+
+// Enums
+enum UserType {
+  B2C
+  B2B
+  ADMIN
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ORDER_MANAGER
+  LOGO_REVIEWER
+  CONTENT_MANAGER
+}
+
+enum ProductCategory {
+  PLAIN
+  CHOCOLATE
+  STRAWBERRY
+  MANGO
+  ORANGE
+  CUSTOM_FLAVOUR
+  LOGO_PRINTED
+  CUSTOM_FLAVOUR_LOGO
+}
+
+enum VariantSize {
+  SMALL
+  MEDIUM
+  LARGE
+}
+
+enum OrderStatus {
+  PLACED
+  CONFIRMED
+  LOGO_APPROVAL_PENDING
+  LOGO_APPROVED
+  LOGO_REJECTED
+  PRODUCTION
+  PACKING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  RAZORPAY
+  COD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum ReplacementStatus {
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  ACCOUNT_CREATED
+  DECLINED
+}
+
+enum NotificationChannel {
+  EMAIL
+  IN_APP
+  WHATSAPP
+}
+
+enum Locale {
+  EN
+  TA
+}
+
+// Core Models
+model User {
+  id            String     @id @default(auto()) @map("_id") @db.ObjectId
+  type          UserType
+  name          String?
+  email         String?    @unique
+  phone         String?    @unique
+  passwordHash  String?
+  preferredLang Locale     @default(EN)
+  mustChangePassword Boolean @default(false)
+
+  // B2B-only fields
+  businessName   String?
+  gstin          String?
+  billingAddress Json?
+  b2bProvisionedBy String?  @db.ObjectId   // AdminStaff.id who created this account
+
+  addresses     Json[]
+  wishlist      WishlistItem[]
+  reviews       Review[]
+  orders        Order[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model AdminStaff {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         AdminRole
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Product {
+  id           String          @id @default(auto()) @map("_id") @db.ObjectId
+  name         Json             // BilingualText as Json
+  slug         String          @unique
+  category     ProductCategory
+  description  Json             // BilingualText as Json
+  images       String[]        // Cloudinary URLs
+  shelfLifeDays Int            @default(30)
+  active       Boolean         @default(true)
+  variants     ProductVariant[]
+  reviews      Review[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model ProductVariant {
+  id            String      @id @default(auto()) @map("_id") @db.ObjectId
+  productId     String      @db.ObjectId
+  product       Product     @relation(fields: [productId], references: [id])
+  size          VariantSize
+  capacityMl    Int
+  heightMm      Int
+  topDiameterMm Int
+  bottomDiameterMm Int
+  weightG       Int
+  pricePaise    Int
+  stockQty      Int         @default(0)   // available units; 0 with inStock=true means unmanaged/always-available
+  inStock       Boolean     @default(true)
+}
+
+model CartItem {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String?  @db.ObjectId       // null for guest cart (session-based, cached in Redis)
+  sessionId    String?                     // guest cart key
+  productId    String   @db.ObjectId
+  variantId    String   @db.ObjectId
+  quantity     Int
+  logoArtworkId String? @db.ObjectId
+  inkColors    String[]
+  createdAt    DateTime @default(now())
+}
+
+model Order {
+  id              String        @id @default(auto()) @map("_id") @db.ObjectId
+  orderNumber     String        @unique
+  userId          String        @db.ObjectId
+  user            User          @relation(fields: [userId], references: [id])
+  userType        UserType
+  items           Json[]         // OrderItem as Json array
+  status          OrderStatus   @default(PLACED)
+  statusHistory   Json[]         // OrderStatusEvent as Json array
+  shippingAddress Json          // AddressEmbed as Json
+  moqApplied      Boolean       @default(false)
+  smallOrderSurchargePaise Int  @default(0)
+  subtotalPaise   Int
+  shippingPaise   Int
+  totalPaise      Int
+  paymentMethod   PaymentMethod
+  paymentStatus   PaymentStatus @default(PENDING)
+  razorpayOrderId String?
+  razorpayPaymentId String?
+  gstInvoiceId    String?       @db.ObjectId
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model LogoArtwork {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderId     String?  @db.ObjectId
+  userId      String   @db.ObjectId
+  fileUrl     String   // Cloudinary URL
+  fileType    String   // jpg/png/pdf/ai
+  inkColors   String[]
+  status      String   // PENDING / APPROVED / REJECTED
+  reviewNote  String?
+  reviewedBy  String?  @db.ObjectId // AdminStaff.id
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ReplacementRequest {
+  id            String            @id @default(auto()) @map("_id") @db.ObjectId
+  orderId       String            @db.ObjectId
+  userId        String            @db.ObjectId
+  unboxingVideoUrl String         // Cloudinary URL
+  reason        String
+  status        ReplacementStatus @default(SUBMITTED)
+  adminNote     String?
+  reviewedBy    String?           @db.ObjectId
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+
+model Review {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  productId  String   @db.ObjectId
+  product    Product  @relation(fields: [productId], references: [id])
+  userId     String   @db.ObjectId
+  user       User     @relation(fields: [userId], references: [id])
+  orderId    String   @db.ObjectId   // must be a verified purchase
+  rating     Int      // 1-5
+  comment    String?
+  moderated  Boolean  @default(false)
+  hidden     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model WishlistItem {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String   @db.ObjectId
+  user       User     @relation(fields: [userId], references: [id])
+  productId  String   @db.ObjectId
+  variantId  String?  @db.ObjectId
+  createdAt  DateTime @default(now())
+}
+
+model B2BEnquiry {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  contactNumber String
+  email        String
+  businessDetails String?
+  status       EnquiryStatus @default(NEW)
+  handledBy    String?       @db.ObjectId
+  createdUserId String?      @db.ObjectId  // set once account is provisioned
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model GSTInvoice {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderId       String   @db.ObjectId
+  invoiceNumber String   @unique
+  gstin         String
+  businessName  String
+  billingAddress Json       // AddressEmbed as Json
+  pdfUrl        String   // Cloudinary or object storage URL
+  createdAt     DateTime @default(now())
+}
+
+model Notification {
+  id        String              @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String              @db.ObjectId
+  channel   NotificationChannel
+  template  String
+  payload   Json
+  sentAt    DateTime?
+  createdAt DateTime           @default(now())
+}
+
+model AdminConfig {
+  id                       String   @id @default(auto()) @map("_id") @db.ObjectId
+  moqUnits                 Int      @default(100)
+  smallOrderThresholdUnits Int      @default(100)
+  smallOrderSurchargePaise Int      @default(0)
+  updatedAt                DateTime @updatedAt
+}
+
+model CMSContent {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  key       String   @unique
+  content   Json     // BilingualText as Json
+  updatedAt DateTime @updatedAt
+}
+
+model Subscriber {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  email           String    @unique
+  name            String?
+  subscribed      Boolean   @default(true)
+  unsubscribeToken String   @unique @default(cuid())
+  source          String    @default("footer") // footer | admin | api
+  subscribedAt    DateTime  @default(now())
+  unsubscribedAt  DateTime?
+  updatedAt       DateTime  @updatedAt
+}

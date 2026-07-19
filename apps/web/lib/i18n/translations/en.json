@@ -1,0 +1,419 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "noResults": "No results found",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "confirm": "Confirm",
+    "close": "Close",
+    "viewAll": "View All",
+    "learnMore": "Learn More"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "account": "Account",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "admin": "Admin Panel",
+    "b2bDashboard": "B2B Dashboard"
+  },
+  "home": {
+    "hero": {
+      "title": "Eco-Friendly Edible Waffle Cups",
+      "subtitle": "Sip. Bite. Enjoy.",
+      "description": "Discover our range of delicious, eco-friendly edible waffle cups. Perfect for cafes, events, and personal use.",
+      "cta": "Shop Now",
+      "secondaryCta": "Learn More"
+    },
+    "highlights": {
+      "ecoFriendly": {
+        "title": "Eco-Friendly",
+        "description": "100% biodegradable and compostable cups"
+      },
+      "edible": {
+        "title": "Edible",
+        "description": "Delicious waffle cups you can eat"
+      },
+      "panIndia": {
+        "title": "Pan India Delivery",
+        "description": "We deliver across all of India"
+      },
+      "shelfLife": {
+        "title": "30-Day Shelf Life",
+        "description": "Fresh for up to 30 days"
+      },
+      "customLogo": {
+        "title": "Custom Logo Printing",
+        "description": "Personalize with your brand logo"
+      }
+    },
+    "featuredProducts": {
+      "title": "Featured Products",
+      "viewAll": "View All Products"
+    },
+    "about": {
+      "title": "Our Story",
+      "description": "Srimaccafes is committed to providing eco-friendly, edible alternatives to traditional disposable cups. Our waffle cups are made with love in Tamil Nadu.",
+      "cta": "Read More"
+    }
+  },
+  "shop": {
+    "title": "Shop",
+    "categories": {
+      "all": "All Products",
+      "plain": "Plain",
+      "chocolate": "Chocolate",
+      "strawberry": "Strawberry",
+      "mango": "Mango",
+      "orange": "Orange",
+      "customFlavour": "Custom Flavour",
+      "logoPrinted": "Logo Printed",
+      "customFlavourLogo": "Custom Flavour + Logo"
+    },
+    "filters": {
+      "size": "Size",
+      "price": "Price",
+      "availability": "Availability",
+      "inStock": "In Stock",
+      "outOfStock": "Out of Stock"
+    },
+    "sort": {
+      "label": "Sort by",
+      "newest": "Newest",
+      "priceLow": "Price: Low to High",
+      "priceHigh": "Price: High to Low",
+      "popular": "Most Popular"
+    }
+  },
+  "product": {
+    "size": "Size",
+    "flavor": "Flavor",
+    "quantity": "Quantity",
+    "addToCart": "Add to Cart",
+    "outOfStock": "Out of Stock",
+    "lowStock": "Low stock: {count} left",
+    "specifications": "Specifications",
+    "capacity": "Capacity",
+    "height": "Height",
+    "diameter": "Diameter",
+    "weight": "Weight",
+    "shelfLife": "Shelf Life",
+    "storageInstructions": "Storage Instructions",
+    "description": "Description",
+    "reviews": "Reviews",
+    "relatedProducts": "Related Products",
+    "perCup": "per cup"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "continueShopping": "Continue Shopping",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "freeShipping": "Free",
+    "total": "Total",
+    "proceedToCheckout": "Proceed to Checkout",
+    "removeItem": "Remove item",
+    "updateQuantity": "Update quantity",
+    "moqNotice": "Minimum order quantity: {count} units",
+    "surchargeNotice": "Small order surcharge applied: ₹{amount}"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "step": "Step {current} of {total}",
+    "shipping": {
+      "title": "Shipping Address",
+      "name": "Full Name",
+      "phone": "Phone Number",
+      "addressLine1": "Address Line 1",
+      "addressLine2": "Address Line 2",
+      "city": "City",
+      "state": "State",
+      "pincode": "Pincode"
+    },
+    "payment": {
+      "title": "Payment Method",
+      "razorpay": "Pay Online (UPI, Card, Net Banking)",
+      "cod": "Cash on Delivery",
+      "codUnavailable": "COD unavailable for orders above ₹5,000",
+      "razorpayProcessing": "Processing payment..."
+    },
+    "summary": {
+      "title": "Order Summary",
+      "items": "Items",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "surcharge": "Small Order Surcharge",
+      "total": "Total"
+    },
+    "placeOrder": "Place Order",
+    "processing": "Processing your order..."
+  },
+  "paymentFailed": {
+    "title": "Payment Unsuccessful",
+    "message": "Your cart is saved for 30 minutes.",
+    "retryPayment": "Retry Payment",
+    "switchToCOD": "Switch to Pay on Delivery",
+    "contactSupport": "Contact Support"
+  },
+  "account": {
+    "title": "My Account",
+    "orders": {
+      "title": "My Orders",
+      "empty": "You haven't placed any orders yet",
+      "startShopping": "Start Shopping",
+      "orderNumber": "Order #{number}",
+      "status": "Status",
+      "date": "Date",
+      "total": "Total",
+      "viewDetails": "View Details"
+    },
+    "wishlist": {
+      "title": "My Wishlist",
+      "empty": "Your wishlist is empty",
+      "addToCart": "Add to Cart",
+      "remove": "Remove"
+    },
+    "addresses": {
+      "title": "Saved Addresses",
+      "empty": "No saved addresses",
+      "addNew": "Add New Address"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "No notifications"
+    },
+    "settings": {
+      "title": "Account Settings",
+      "language": "Language",
+      "email": "Email",
+      "phone": "Phone",
+      "changePassword": "Change Password"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "email": "Email or Phone",
+      "password": "Password",
+      "forgotPassword": "Forgot Password?",
+      "submit": "Login",
+      "noAccount": "Don't have an account?",
+      "register": "Register"
+    },
+    "register": {
+      "title": "Create Account",
+      "name": "Full Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "submit": "Create Account",
+      "hasAccount": "Already have an account?",
+      "login": "Login"
+    },
+    "otp": {
+      "title": "Verify OTP",
+      "sentTo": "We've sent a verification code to {contact}",
+      "enterCode": "Enter the 6-digit code",
+      "verify": "Verify",
+      "resend": "Resend OTP",
+      "resendIn": "Resend in {seconds}s",
+      "invalid": "Invalid OTP. Please try again.",
+      "expired": "OTP has expired. Please request a new one.",
+      "success": "OTP verified successfully!"
+    },
+    "forgotPassword": {
+      "title": "Reset Password",
+      "email": "Enter your email address",
+      "submit": "Send Reset Link",
+      "backToLogin": "Back to Login"
+    }
+  },
+  "b2b": {
+    "enquiry": {
+      "title": "B2B Enquiry",
+      "description": "Interested in bulk orders? Fill out the form below and we'll get back to you.",
+      "name": "Business Name",
+      "contactPerson": "Contact Person",
+      "phone": "Phone Number",
+      "email": "Email Address",
+      "gstNumber": "GST Number (if available)",
+      "businessDetails": "Business Details",
+      "estimatedVolume": "Estimated Monthly Volume",
+      "submit": "Submit Enquiry",
+      "success": "Your enquiry has been submitted. We'll contact you within 1 business day."
+    },
+    "dashboard": {
+      "title": "B2B Dashboard",
+      "welcome": "Welcome, {name}",
+      "quickActions": {
+        "newOrder": "Place New Order",
+        "reorder": "Reorder Previous",
+        "viewInvoices": "View Invoices"
+      },
+      "recentOrders": "Recent Orders",
+      "bulkPricing": "Bulk Pricing Tiers",
+      "accountDetails": "Account & GST Details"
+    }
+  },
+  "order": {
+    "tracking": {
+      "title": "Order Tracking",
+      "status": "Order Status",
+      "timeline": {
+        "placed": "Order Placed",
+        "confirmed": "Order Confirmed",
+        "logoApproval": "Logo Approval",
+        "production": "Production",
+        "packing": "Packing",
+        "shipped": "Shipped",
+        "delivered": "Delivered"
+      }
+    },
+    "replacement": {
+      "title": "Request Replacement",
+      "eligible": "You are eligible for a replacement request",
+      "notEligible": "Replacement requests are only accepted within 48 hours of delivery",
+      "uploadVideo": "Upload Unboxing Video",
+      "videoRequirement": "Please upload a video showing the damaged item",
+      "reason": "Reason for replacement",
+      "submit": "Submit Request",
+      "success": "Your replacement request has been submitted",
+      "dispute": "Dispute this decision"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "welcome": "Welcome back, {name}",
+      "stats": {
+        "orders": "Orders",
+        "revenue": "Revenue",
+        "pendingLogo": "Pending Logo",
+        "pendingReplacement": "Pending Replacements"
+      },
+      "recentOrders": "Recent Orders",
+      "logoQueue": "Logo Approval Queue"
+    },
+    "products": {
+      "title": "Product Management",
+      "addNew": "Add New Product",
+      "edit": "Edit Product",
+      "delete": "Delete Product",
+      "variants": "Variants",
+      "pricing": "Pricing",
+      "inventory": "Inventory"
+    },
+    "orders": {
+      "title": "Order Management",
+      "filters": {
+        "status": "Status",
+        "dateRange": "Date Range",
+        "search": "Search orders..."
+      },
+      "actions": {
+        "updateStatus": "Update Status",
+        "markCODCollected": "Mark COD Collected",
+        "viewDetails": "View Details"
+      }
+    },
+    "logoApprovals": {
+      "title": "Logo Approval Queue",
+      "sla": "SLA: {elapsed}/{total} days",
+      "overdue": "Overdue",
+      "actions": {
+        "approve": "Approve",
+        "reject": "Reject",
+        "viewArtwork": "View Artwork"
+      },
+      "rejectReason": "Reason for rejection (required)"
+    },
+    "staff": {
+      "title": "Staff Management",
+      "addNew": "Add New Staff",
+      "roles": {
+        "superAdmin": "Super Admin",
+        "orderManager": "Order Manager",
+        "logoReviewer": "Logo Reviewer",
+        "contentManager": "Content Manager"
+      }
+    }
+  },
+  "policies": {
+    "privacy": "Privacy Policy",
+    "shipping": "Shipping Policy",
+    "returns": "Return & Replacement Policy",
+    "terms": "Terms & Conditions",
+    "refund": "Refund Policy",
+    "cancellation": "Cancellation Policy",
+    "disclaimer": "Disclaimer",
+    "foodSafety": "Food Safety Disclaimer",
+    "cod": "COD Policy"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "form": {
+      "name": "Your Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send Message"
+    },
+    "info": {
+      "phone": "Phone",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "address": "Address"
+    }
+  },
+  "footer": {
+    "brandStory": "Brand Story",
+    "quickLinks": "Quick Links",
+    "policies": "Policies",
+    "contact": "Contact",
+    "social": "Follow Us",
+    "copyright": "© {year} Srimaccafes. All rights reserved.",
+    "madeWith": "Made with ♥ in Tamil Nadu"
+  },
+  "language": {
+    "selector": "Language",
+    "english": "English",
+    "tamil": "தமிழ்"
+  },
+  "seo": {
+    "homepage": {
+      "title": "Srimaccafes — Eco-Friendly Edible Waffle Cups | Sip. Bite. Enjoy.",
+      "description": "Shop eco-friendly edible waffle cups — plain, flavored, custom logo-printed. Pan India delivery. B2B & B2C. Order online at srimaccafes.in"
+    },
+    "shop": {
+      "title": "Shop Waffle Cups",
+      "description": "Browse our collection of eco-friendly edible waffle cups in various flavors and sizes."
+    },
+    "about": {
+      "title": "About Us",
+      "description": "Learn about Srimaccafes — India's leading eco-friendly edible cup manufacturer."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Get in touch with Srimaccafes for orders, enquiries, and support."
+    }
+  }
+}
