@@ -107,7 +107,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['@cloudinary/react', '@cloudinary/url-gen'],
   },
 
-  allowedDevOrigins: ['192.168.0.105'],
+  // allowedDevOrigins: ['192.168.0.105'],
 };
 
 export default nextConfig;

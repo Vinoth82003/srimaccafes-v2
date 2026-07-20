@@ -4,17 +4,21 @@
  */
 
 // Try to load local config first, fall back to process.env.
-// Lazily required (no top-level await) so this module also loads under CJS
-// runtimes such as the BullMQ worker process.
+// Uses fs.existsSync so Turbopack does not flag the missing module at build time.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let localConfig: Record<string, any> = {};
 try {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const mod = require('./env.local');
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  localConfig = (mod.env || mod) as Record<string, any>;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
+  const fs = require('fs') as typeof import('fs');
+  const path = require('path') as typeof import('path');
+  const localPath = path.resolve(__dirname, 'env.local.js');
+  if (fs.existsSync(localPath)) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require(localPath);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    localConfig = (mod.env || mod) as Record<string, any>;
+  }
 } catch {
-  // Local config not found, use process.env
   if (process.env.NODE_ENV !== 'production') {
     console.log('Using process.env for configuration');
   }
